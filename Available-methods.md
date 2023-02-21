@@ -201,20 +201,23 @@ As you can see the Closure will receive two parameters. The first is the CartIte
 
 This way of searching gives you total control over the search process and gives you the ability to create very precise and specific searches.
 
-### Cart::addCost()
+### Cart::cost()
 
-If you want to add additional costs to the cart you can use the `addCost()` method. The method accepts a cost name and the price of the cost. This can be used for eg shipping or transaction costs.
+If you want to add additional costs to the cart you can use the `cost()` method. The method accepts a cost name or predefined type and the price of the cost. This can be used for eg shipping or transaction costs.
+
+To get a cost again later, leave out the `$price` parameter (or set to null)
 
 ```php
-Cart::addCost($name, $price)
+Cart::cost(string|CostType $type, ?float $price = null): void|float
 ```
 
 **Add this method before summarizing the whole cart. The costs are not saved in the session (yet).**
 
-### Cart::getCost()
+### Cart::costFormat()
 
-Get an addition cost you added by `addCost()`. Accepts the cost name. Returns the formatted price of the cost.
+After adding a cost, you are able to format it to your liking, with the method `costFormat()`. 
+Returns the formatted price of the cost.
 
 ```php
-Cart::getCost($name, $decimals, $decimalPoint, $thousandSeperator)
+Cart::costFormat(string|CostType $type, ?int $decimals = null, ?string $decimalPoint = null, ?string $thousandSeparator = null): string
 ```
