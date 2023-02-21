@@ -122,54 +122,48 @@ Cart::destroy();
 The `total()` method can be used to get the calculated total of all items in the cart, given there price and quantity. Includes any additional costs too.
 
 ```php
-Cart::total();
+Cart::total(): float
 ```
 
-The method will automatically format the result, which you can tweak using the three optional parameters
+### Cart::totalFormat()
+
+Return a formatted total of all items.
 
 ```php
-Cart::total($decimals, $decimalSeperator, $thousandSeperator);
+Cart::totalFormat(?int $decimals = null, ?string $decimalPoint = null, ?string $thousandSeparator = null): string
 ```
-
-You can set the default number format in the config file.
-
-**If you're not using the Facade, but use dependency injection in your (for instance) Controller, you can also simply get the total property `$cart->total`**
 
 ### Cart::tax()
 
 The `tax()` method can be used to get the calculated amount of tax for all items in the cart, given there price and quantity.
 
 ```php
-Cart::tax();
+Cart::tax(): float
 ```
 
-The method will automatically format the result, which you can tweak using the three optional parameters
+### Cart::taxFormat()
+
+Return a formatted tax amount of all items in the cart.
 
 ```php
-Cart::tax($decimals, $decimalSeperator, $thousandSeperator);
+Cart::taxFormat(?int $decimals = null, ?string $decimalPoint = null, ?string $thousandSeparator = null): string
 ```
-
-You can set the default number format in the config file.
-
-**If you're not using the Facade, but use dependency injection in your (for instance) Controller, you can also simply get the tax property `$cart->tax`**
 
 ### Cart::subtotal()
 
-The `subtotal()` method can be used to get the total of all items in the cart, minus the total amount of tax. 
+The `subtotal()` method can be used to get the total of all items in the cart, minus the total amount of tax or costs. 
 
 ```php
-Cart::subtotal();
+Cart::subtotal(): float
 ```
 
-The method will automatically format the result, which you can tweak using the three optional parameters
+### Cart::subtotalFormat()
+
+Return a formatted subtotal of a cart.
 
 ```php
-Cart::subtotal($decimals, $decimalSeperator, $thousandSeperator);
+Cart::subtotalFormat(?int $decimals = null, ?string $decimalPoint = null, ?string $thousandSeparator = null): string
 ```
-
-You can set the default number format in the config file.
-
-**If you're not using the Facade, but use dependency injection in your (for instance) Controller, you can also simply get the subtotal property `$cart->subtotal`**
 
 ### Cart::count()
 
